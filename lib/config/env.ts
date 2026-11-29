@@ -32,7 +32,8 @@ export function getServerConfig(env:Environment=process.env){
  const smtpPort=port(env,"SMTP_PORT",465),smtpSecure=value(env,"SMTP_SECURE")!=="false";
  if(value(env,"SMTP_SECURE")&&!["true","false"].includes(value(env,"SMTP_SECURE")))throw Error("SMTP_SECURE must be true or false");
  const mail={host:smtpHost,port:smtpPort,secure:smtpSecure,username:value(env,"SMTP_USER"),password:value(env,"SMTP_PASSWORD"),from:value(env,"SMTP_FROM")};
- const mailConfigured=Boolean(mail.host&&mail.username&&mail.password&&mail.from);
+ const resend={apiKey:value(env,"RESEND_API_KEY"),from:value(env,"RESEND_FROM")||mail.from};
+ const mailConfigured=Boolean((resend.apiKey&&resend.from)||(mail.host&&mail.username&&mail.password&&mail.from));
  const appOrigin=url(env,"APP_ORIGIN",false,!production);
  const siteOrigin=url(env,"NEXT_PUBLIC_SITE_URL",false,!production);
  const sessionSecret=value(env,"SESSION_SECRET");
@@ -45,7 +46,7 @@ export function getServerConfig(env:Environment=process.env){
   database:{url:databaseUrl,ssl:flag(env,"PGSSL"),maxConnections:port(env,"PGPOOL_MAX",5)},
   session:{secret:sessionSecret},
   urls:{appOrigin,siteOrigin},
-  mail:{...mail,configured:mailConfigured},
+  mail:{...mail,configured:mailConfigured},resend,
   media:{allowedHosts:mediaHosts,storage:storage(env,"S3_")},
   documents:{storage:storage(env,"DOCUMENTS_S3_")},
   mandate:{name:value(env,"CONSIGNMENT_OPERATOR_NAME"),address:value(env,"CONSIGNMENT_OPERATOR_ADDRESS"),
@@ -63,7 +64,7 @@ export function validateDeploymentConfig(env:Environment=process.env){
   if(config.urls.appOrigin!==config.urls.siteOrigin)throw Error("APP_ORIGIN and NEXT_PUBLIC_SITE_URL must match");
   if(config.flags.allowUnverifiedLocal)throw Error("ALLOW_UNVERIFIED_LOCAL is forbidden in production");
   if(config.flags.ordersEnabled)throw Error("ORDERS_ENABLED cannot be activated before verified payment integration");
-  if(config.flags.accountsEnabled&&!config.mail.configured)throw Error("SMTP is required when public accounts are enabled");
+  if(config.flags.accountsEnabled&&!config.mail.configured)throw Error("Resend or SMTP is required when public accounts are enabled");
  }
  if(config.flags.seoPublic&&(!config.urls.siteOrigin||!config.flags.accountsEnabled))throw Error("SEO_PUBLIC requires public URL and open accounts");
  return config;
