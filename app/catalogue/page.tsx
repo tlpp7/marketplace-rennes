@@ -3,7 +3,11 @@ import CatalogueClient from "@/components/CatalogueClient";
 import {getProducts} from "@/modules/catalog/repository";
 import {getLiveProducts} from "@/modules/catalog/live";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"Vêtements d'occasion à Rennes",description:"Découvrez les pièces de seconde main disponibles chez Renn'Fripes à Rennes."};
+export const metadata:Metadata={
+ title:"Vêtements d'occasion à Rennes",
+ description:"Découvrez les vêtements de seconde main chez Renn'Fripes à Rennes. Les pièces de démonstration sont signalées et ne sont pas commercialisées.",
+ alternates:{canonical:"/catalogue/"}
+};
 export default async function Catalogue(){
  let live=[] as Awaited<ReturnType<typeof getLiveProducts>>;
  let unavailable=false;
