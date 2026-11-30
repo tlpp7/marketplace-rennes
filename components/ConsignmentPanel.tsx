@@ -63,7 +63,7 @@ export default function ConsignmentPanel(){
   if(!mandateId||!mandate||mandate.accepted||!consent)return;
   setBusy(true);
   try{
-   const r=await fetch("/api/consignments/"+mandateId+"/mandate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   const r=await fetch("/api/consignments/"+mandateId+"/mandate/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
     accept:true,depositorName:legalName,depositorAddress:postalAddress,
     version:mandate.version,previewSha256:mandate.previewSha256,priceCents:mandate.priceCents,commissionBps:mandate.commissionBps
    })});
