@@ -496,3 +496,29 @@ body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-seri
 .member-account-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
 .member-messenger .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){.member-chat-layout{grid-template-columns:minmax(125px,36%) minmax(0,1fr);height:65vh;min-height:400px}.member-chat-sidebar-title{padding:12px 9px}.member-chat-sidebar-title h3{font-size:16px}.member-chat-new{padding:0 7px 10px}.member-chat-new input{padding:7px;font-size:11px}.member-chat-new button{min-width:25px}.member-chat-list>button{padding:9px 5px;gap:5px}.member-chat-list small{display:none}.member-chat-avatar{width:28px;height:28px;font-size:12px}.member-chat-thread>header{padding:9px}.member-chat-messages{padding:10px}.member-chat-compose{padding:7px;gap:5px}.member-chat-compose button{padding:9px;font-size:11px}.member-chat-compose input{padding:8px}.member-chat-bubble{max-width:94%}.member-messenger-tabs{gap:5px}.member-messenger-tabs button{font-size:11px;padding:8px}.workspace-tabs-only .workspace-primary-tabs{gap:18px}}
+
+
+/* Private dressing: responsive photo cards, with per-item upload controls. */
+.dressing-gallery{margin:28px 0 36px}
+.dressing-gallery-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.dressing-gallery-heading h3{font-size:23px;letter-spacing:-.04em;margin:0 0 6px}
+.dressing-gallery-heading p,.dressing-gallery-heading>span{font-size:12px;color:#777;margin:0}
+.dressing-gallery-notice{padding:10px 12px;border:1px solid #e6e6e6;border-radius:7px;font-size:13px}
+.dressing-gallery-empty{padding:28px;border:1px dashed #ccc;border-radius:10px;background:#fafafa}
+.dressing-gallery-empty p{color:#777;font-size:13px}
+.dressing-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dressing-piece{border:1px solid #e7e7e7;border-radius:10px;overflow:hidden;background:#fff;min-width:0}
+.dressing-piece-photos{display:flex;gap:5px;overflow-x:auto;background:#f4f4f4;min-height:180px;padding:5px;scroll-snap-type:x mandatory}
+.dressing-photo{position:relative;flex:0 0 90%;min-height:185px;scroll-snap-align:start}
+.dressing-photo img{border-radius:5px}
+.dressing-photo button{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#111;box-shadow:0 1px 5px #0002;font-size:19px}
+.dressing-photo-placeholder{width:100%;display:grid;place-items:center;color:#999;font-size:12px;min-height:185px}
+.dressing-piece-info{display:grid;gap:5px;padding:15px 15px 10px}
+.dressing-piece-info strong{font-size:14px;overflow-wrap:anywhere}
+.dressing-piece-info span{font-size:12px;color:#777}
+.dressing-photo-upload{position:relative;display:block;margin:4px 15px 15px;padding:11px;text-align:center;border:1px solid #222;border-radius:6px;cursor:pointer;font-size:12px;font-weight:650}
+.dressing-photo-upload:hover{background:#f4f4f4}
+.dressing-photo-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.dressing-photo-upload:focus-within{outline:2px solid #333;outline-offset:2px}
+@media(max-width:900px){.dressing-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.dressing-gallery-grid{grid-template-columns:1fr 1fr;gap:8px}.dressing-piece-photos,.dressing-photo-placeholder{min-height:145px}.dressing-photo{min-height:145px}.dressing-piece-info{padding:10px}.dressing-photo-upload{margin:4px 10px 10px;padding:9px 5px}.dressing-gallery-heading h3{font-size:20px}}
