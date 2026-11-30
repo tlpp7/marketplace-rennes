@@ -19,8 +19,8 @@ export default function ConsignmentPanel(){
  [postalAddress,setPostalAddress]=useState(""),[consent,setConsent]=useState(false),[busy,setBusy]=useState(false);
  const load=useCallback(async()=>{
   try{
-   const r=await fetch("/api/consignments",{cache:"no-store"});
-   if(!r.ok)return;
+   const r=await fetch("/api/consignments/",{cache:"no-store"});
+   if(!r.ok)throw Error("Dépôts indisponibles");
    const data=await r.json();setItems(data.requests??[]);
   }catch{setMessage("Liste des dépôts temporairement indisponible")}
  },[]);
@@ -28,7 +28,7 @@ export default function ConsignmentPanel(){
   let cancelled=false;
   async function initial(){
    try{
-    const r=await fetch("/api/consignments",{cache:"no-store"});
+    const r=await fetch("/api/consignments/",{cache:"no-store"});
     if(!r.ok)return;
     const data=await r.json();
     if(!cancelled)setItems(data.requests??[]);
@@ -41,19 +41,19 @@ export default function ConsignmentPanel(){
   e.preventDefault();setBusy(true);
   try{
    const cents=Math.round(Number(price)*100);
-   const r=await fetch("/api/consignments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,brand,category,condition,notes,estimatedPriceCents:cents})});
+   const r=await fetch("/api/consignments/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,brand,category,condition,notes,estimatedPriceCents:cents})});
    const j=await r.json();if(!r.ok)throw Error(j.error??"Erreur");
    setTitle("");setNotes("");setMessage("Demande enregistrée : n’envoie aucun vêtement avant notre confirmation.");
    await load();
   }catch(e){setMessage(e instanceof Error?e.message:"Erreur")}finally{setBusy(false)}
  }
  async function withdraw(id:string){
-  const r=await fetch("/api/consignments/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"withdraw"})});
+  const r=await fetch("/api/consignments/"+id+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"withdraw"})});
   if(r.ok)await load();else setMessage("Retrait impossible");
  }
  async function openMandate(id:string){
   try{
-   const r=await fetch("/api/consignments/"+id+"/mandate",{cache:"no-store"});
+   const r=await fetch("/api/consignments/"+id+"/mandate/",{cache:"no-store"});
    const data=await r.json();if(!r.ok)throw Error(data.error??"Mandat indisponible");
    setMandateId(id);setMandate(data);setConsent(false);setLegalName("");setPostalAddress("");setMessage("");
   }catch(e){setMessage(e instanceof Error?e.message:"Impossible de lire le mandat")}
@@ -63,7 +63,7 @@ export default function ConsignmentPanel(){
   if(!mandateId||!mandate||mandate.accepted||!consent)return;
   setBusy(true);
   try{
-   const r=await fetch("/api/consignments/"+mandateId+"/mandate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   const r=await fetch("/api/consignments/"+mandateId+"/mandate/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
     accept:true,depositorName:legalName,depositorAddress:postalAddress,
     version:mandate.version,previewSha256:mandate.previewSha256,priceCents:mandate.priceCents,commissionBps:mandate.commissionBps
    })});
