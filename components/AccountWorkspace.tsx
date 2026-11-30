@@ -16,7 +16,6 @@ export default function AccountWorkspace(){
  const [tab,setTab]=useState<Tab>("overview");
  const [summary,setSummary]=useState<Summary>({deposits:0,active:0,following:0,messages:0,appointments:0});
  const [ready,setReady]=useState(false);
- const [identity,setIdentity]=useState<{handle:string;city:string;bio:string}|null>(null);
  const [loadError,setLoadError]=useState(false);
  useEffect(()=>{
   let mounted=true;
@@ -24,7 +23,7 @@ export default function AccountWorkspace(){
    setReady(false);
    setLoadError(false);
    try{
-    const urls=["/api/consignments/","/api/follows/","/api/conversations/","/api/appointments/","/api/me/","/api/profile/"];
+    const urls=["/api/consignments/","/api/follows/","/api/conversations/","/api/appointments/"];
     const results=await Promise.all(urls.map(async u=>{
      const response=await fetch(u,{cache:"no-store"});
      if(!response.ok)throw Error("Service indisponible : "+u);
@@ -36,7 +35,6 @@ export default function AccountWorkspace(){
     const conversations=results[2]?.conversations;
     const appointments=results[3]?.appointments;
     if(!Array.isArray(requests)||!Array.isArray(follows)||!Array.isArray(conversations)||!Array.isArray(appointments))throw Error("Réponse incomplète");
-    setIdentity({handle:typeof results[4]?.user?.handle==="string"?results[4].user.handle:"Membre",city:typeof results[5]?.profile?.city==="string"?results[5].profile.city:"",bio:typeof results[5]?.profile?.bio==="string"?results[5].profile.bio:""});
     setSummary({deposits:requests.length,active:requests.filter((r:{status:string})=>!["declined","withdrawn"].includes(r.status)).length,following:follows.length,messages:conversations.length,appointments:appointments.length});
     setReady(true);
    }catch{if(mounted){setLoadError(true);setReady(false)}}
