@@ -25,7 +25,7 @@ export default function DressingGallery(){
   }catch(e){setNotice(e instanceof Error?e.message:"Impossible de charger le dressing");}
   finally{setLoading(false);}
  },[]);
- useEffect(()=>{void refresh()},[refresh]);
+ useEffect(()=>{queueMicrotask(()=>{void refresh()})},[refresh]);
  async function upload(piece:Piece,file:File){
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){setNotice("Choisis un JPG, PNG ou WebP de 2 Mo maximum.");return;}
   if((photos[piece.id]?.length??0)>=5){setNotice("Maximum 5 photos par vêtement.");return;}
