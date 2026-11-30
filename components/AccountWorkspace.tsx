@@ -16,17 +16,28 @@ export default function AccountWorkspace(){
  const [tab,setTab]=useState<Tab>("overview");
  const [summary,setSummary]=useState<Summary>({deposits:0,active:0,following:0,messages:0,appointments:0});
  const [ready,setReady]=useState(false);
+ const [loadError,setLoadError]=useState(false);
  useEffect(()=>{
   let mounted=true;
   async function load(){
+   setReady(false);
+   setLoadError(false);
    try{
-    const urls=["/api/consignments","/api/follows","/api/conversations","/api/appointments"];
-    const results=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null)));
+    const urls=["/api/consignments/","/api/follows/","/api/conversations/","/api/appointments/"];
+    const results=await Promise.all(urls.map(async u=>{
+     const response=await fetch(u,{cache:"no-store"});
+     if(!response.ok)throw Error("Service indisponible : "+u);
+     return response.json();
+    }));
     if(!mounted)return;
-    const requests=results[0]?.requests??[];
-    setSummary({deposits:requests.length,active:requests.filter((r:{status:string})=>!["declined","withdrawn"].includes(r.status)).length,following:results[1]?.follows?.length??0,messages:results[2]?.conversations?.length??0,appointments:results[3]?.appointments?.length??0});
+    const requests=results[0]?.requests;
+    const follows=results[1]?.follows;
+    const conversations=results[2]?.conversations;
+    const appointments=results[3]?.appointments;
+    if(!Array.isArray(requests)||!Array.isArray(follows)||!Array.isArray(conversations)||!Array.isArray(appointments))throw Error("Réponse incomplète");
+    setSummary({deposits:requests.length,active:requests.filter((r:{status:string})=>!["declined","withdrawn"].includes(r.status)).length,following:follows.length,messages:conversations.length,appointments:appointments.length});
     setReady(true);
-   }catch{if(mounted)setReady(true)}
+   }catch{if(mounted){setLoadError(true);setReady(false)}}
   }
   void load();
   return()=>{mounted=false};
@@ -40,6 +51,7 @@ export default function AccountWorkspace(){
   <section className="workspace-main" aria-live="polite">
    {tab==="overview"&&<>
     <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Bienvenue dans ton vestiaire<span className="accent">.</span></h2><p>Retrouve tes pièces, tes contacts et les prochaines étapes, sans te perdre dans les formulaires.</p></div>
+    {loadError&&<p role="alert" className="workspace-footnote">Impossible de charger les données du tableau de bord. Réessaie en actualisant la page ; les compteurs ne sont pas disponibles.</p>}
     <div className="workspace-stats">
      <div><strong>{ready?summary.active:"—"}</strong><span>Dépôts en suivi</span></div>
      <div><strong>{ready?summary.following:"—"}</strong><span>Revendeurs suivis</span></div>
