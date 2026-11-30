@@ -44,15 +44,19 @@ export default function AccountWorkspace(){
   void load();
   return()=>{mounted=false};
  },[tab]);
- return <div className="workspace-shell"><div className="member-profile-hero"><div className="member-avatar" aria-hidden="true">{identity?.handle?.slice(0,1).toLocaleUpperCase("fr")??"R"}</div><div className="member-profile-heading"><span className="section-kicker">MON PROFIL RENN’FRIPES</span><h2>{identity?.handle??"Mon vestiaire"}</h2><p>{identity?.city?identity.city+" · ":""}{identity?.bio||"Bienvenue dans ton dressing de seconde main."}</p><div className="member-profile-tags"><span>♡ {ready?summary.following:"—"} abonnement(s)</span><span>▣ {ready?summary.deposits:"—"} dépôt(s)</span></div></div><button type="button" className="member-edit-profile" onClick={()=>setTab("community")}>Modifier mon profil ↗</button></div><div className="member-profile-tabs" role="group" aria-label="Rubriques du vestiaire">{sections.map(s=><button type="button" key={s.id} aria-pressed={tab===s.id} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</div><div className="workspace-layout">
-  <nav aria-label="Navigation de mon espace" className="workspace-nav">
-   <div className="workspace-nav-intro"><span className="section-kicker">MON VESTIAIRE</span><p>Garde le fil de tes pièces et de tes échanges.</p></div>
+ return <div className="workspace-shell workspace-dashboard-c">
+  <div className="workspace-layout">
+  <nav aria-label="Navigation de mon espace" className="workspace-nav dashboard-c-sidebar">
+   <div className="dashboard-c-brand"><span className="section-kicker">RENN’FRIPES</span><strong>Mon espace</strong><small>Gérer mon vestiaire</small></div>
+   <div className="dashboard-c-user"><div className="member-avatar" aria-hidden="true">{identity?.handle?.slice(0,1).toLocaleUpperCase("fr")??"R"}</div><div><strong>{identity?.handle??"Mon profil"}</strong><small>{identity?.city||"Membre Renn’Fripes"}</small></div></div>
+   <span className="dashboard-c-nav-label">NAVIGATION</span>
    {sections.map(s=><button type="button" key={s.id} className={`workspace-nav-item ${tab===s.id?"is-active":""}`} onClick={()=>setTab(s.id)} aria-current={tab===s.id?"page":undefined}><span aria-hidden="true">{s.symbol}</span><span>{s.name}<small>{s.subtitle}</small></span><span aria-hidden="true">›</span></button>)}
-   <Link className="workspace-explore" href="/catalogue/">Explorer les vêtements ↗</Link>
+   <div className="dashboard-c-sidebar-footer"><Link className="workspace-explore" href="/catalogue/">Explorer le catalogue ↗</Link><button type="button" className="dashboard-c-profile-link" onClick={()=>setTab("community")}>Modifier mon profil ↗</button></div>
   </nav>
-  <section className="workspace-main" aria-live="polite">
+  <div className="dashboard-c-mobile-nav" role="group" aria-label="Navigation rapide">{sections.map(s=><button type="button" key={s.id} aria-pressed={tab===s.id} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Accueil":s.id==="deposits"?"Dépôts":s.id==="orders"?"Achats":"Messages"}</button>)}</div>
+  <section className="workspace-main dashboard-c-main" aria-live="polite"><div className="dashboard-c-topbar"><div><span className="section-kicker">TABLEAU DE BORD PERSONNEL</span><p>{identity?.handle?"Bonjour, "+identity.handle+" 👋":"Bienvenue sur Renn’Fripes"}</p></div><button type="button" className="member-edit-profile" onClick={()=>setTab("community")}>Mon profil ↗</button></div>
    {tab==="overview"&&<>
-    <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Mon dressing</h2><p>Retrouve tes pièces, tes favoris et tes échanges en un seul endroit.</p></div>
+    <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Vue d’ensemble</h2><p>Retrouve tes activités et accède rapidement à ton dressing, tes commandes et tes échanges.</p></div>
     {loadError&&<p role="alert" className="workspace-footnote">Impossible de charger les données du tableau de bord. Réessaie en actualisant la page ; les compteurs ne sont pas disponibles.</p>}
     <div className="workspace-stats">
      <div><strong>{ready?summary.active:"—"}</strong><span>Dépôts en suivi</span></div>
@@ -60,10 +64,10 @@ export default function AccountWorkspace(){
      <div><strong>{ready?summary.messages:"—"}</strong><span>Conversations</span></div>
      <div><strong>{ready?summary.appointments:"—"}</strong><span>Rendez-vous</span></div>
     </div>
-    <h3 className="workspace-subtitle">Que souhaites-tu faire ?</h3>
+    <h3 className="workspace-subtitle">Accès rapides</h3>
     <div className="workspace-actions">
-     <button type="button" onClick={()=>setTab("deposits")}><span aria-hidden="true">▣</span><strong>Proposer un vêtement</strong><small>Décrire une pièce et suivre sa demande.</small><span aria-hidden="true">↗</span></button>
-     <button type="button" onClick={()=>setTab("community")}><span aria-hidden="true">♡</span><strong>Gérer mes échanges</strong><small>Retrouver mes messages, abonnements et rendez-vous.</small><span aria-hidden="true">↗</span></button>
+     <button type="button" onClick={()=>setTab("deposits")}><span aria-hidden="true">▣</span><strong>Mes vêtements</strong><small>Décrire une pièce et suivre sa demande.</small><span aria-hidden="true">↗</span></button>
+     <button type="button" onClick={()=>setTab("community")}><span aria-hidden="true">♡</span><strong>Messagerie & profil</strong><small>Retrouver mes messages, abonnements et rendez-vous.</small><span aria-hidden="true">↗</span></button>
      <Link href="/profils/"><span aria-hidden="true">✳</span><strong>Découvrir les profils</strong><small>Revendeurs et futurs services textiles à Rennes.</small><span aria-hidden="true">↗</span></Link>
     </div>
     <p className="workspace-footnote">Les achats en ligne restent désactivés. Un dépôt physique n’est accepté qu’après confirmation et attestation de réception.</p>
