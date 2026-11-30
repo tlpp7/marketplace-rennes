@@ -4,6 +4,7 @@ import Link from "next/link";
 import MemberDashboard from "@/components/MemberDashboard";
 import OrdersPanel from "@/components/OrdersPanel";
 import ConsignmentPanel from "@/components/ConsignmentPanel";
+import DressingGallery from "@/components/DressingGallery";
 type Tab="overview"|"deposits"|"community"|"orders";
 type Summary={deposits:number;active:number;following:number;messages:number;appointments:number};
 const sections=[
@@ -55,6 +56,7 @@ export default function AccountWorkspace(){
      <div><strong>{ready?summary.messages:"—"}</strong><span>Conversations</span></div>
      <div><strong>{ready?summary.appointments:"—"}</strong><span>Rendez-vous</span></div>
     </div>
+    <DressingGallery/>
     <h3 className="workspace-subtitle">Que souhaites-tu faire ?</h3>
     <div className="workspace-actions">
      <button type="button" onClick={()=>setTab("deposits")}><span aria-hidden="true">▣</span><strong>Proposer un vêtement</strong><small>Décrire une pièce et suivre sa demande.</small><span aria-hidden="true">↗</span></button>
