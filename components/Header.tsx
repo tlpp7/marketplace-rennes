@@ -12,5 +12,6 @@ export default function Header(){
    </div>
    <Link className="nav-cta" href="/depot-vente/rennes/">Comment ça marche <span aria-hidden="true">↗</span></Link>
   </nav>
+  <nav className="mobile-bottom-nav" aria-label="Navigation mobile"><Link href="/"><span aria-hidden="true">⌂</span>Accueil</Link><Link href="/catalogue/"><span aria-hidden="true">⌕</span>Explorer</Link><Link href="/depot-vente/rennes/"><span aria-hidden="true">＋</span>Déposer</Link><Link href="/mon-espace/"><span aria-hidden="true">◯</span>Mon espace</Link></nav>
  </header>;
 }
