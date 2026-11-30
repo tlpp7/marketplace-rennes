@@ -80,4 +80,10 @@ export default function AccountWorkspace(){
 } return <div className="workspace-shell workspace-dashboard-c workspace-tabs-only">
  <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</nav>
  <div className="workspace-layout">
+ return <div className="workspace-shell workspace-dashboard-c workspace-tabs-only">
+ <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</nav>
+ <div className="workspace-layout">
 
+
+ </div></div>
+}
