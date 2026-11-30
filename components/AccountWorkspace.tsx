@@ -54,7 +54,7 @@ export default function AccountWorkspace(){
    <div className="dashboard-c-sidebar-footer"><Link className="workspace-explore" href="/catalogue/">Explorer le catalogue ↗</Link><button type="button" className="dashboard-c-profile-link" onClick={()=>setTab("community")}>Modifier mon profil ↗</button></div>
   </nav>
   <div className="dashboard-c-mobile-nav" role="group" aria-label="Navigation rapide">{sections.map(s=><button type="button" key={s.id} aria-pressed={tab===s.id} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Accueil":s.id==="deposits"?"Dépôts":s.id==="orders"?"Achats":"Messages"}</button>)}</div>
-  <section className="workspace-main dashboard-c-main" aria-live="polite"><div className="dashboard-c-topbar"><div><span className="section-kicker">TABLEAU DE BORD PERSONNEL</span><p>{identity?.handle?"Bonjour, "+identity.handle+" 👋":"Bienvenue sur Renn’Fripes"}</p></div><button type="button" className="member-edit-profile" onClick={()=>setTab("community")}>Mon profil ↗</button></div>
+  <section className="workspace-main dashboard-c-main" aria-live="polite"><div className="dashboard-c-topbar"><div><span className="section-kicker">MON ESPACE</span><p>{identity?.handle?"Bonjour, "+identity.handle:"Bienvenue sur Renn’Fripes"}</p></div><button type="button" className="member-edit-profile" onClick={()=>setTab("community")}>Mon profil ↗</button></div>
    {tab==="overview"&&<>
     <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Vue d’ensemble</h2><p>Retrouve tes activités et accède rapidement à ton dressing, tes commandes et tes échanges.</p></div>
     {loadError&&<p role="alert" className="workspace-footnote">Impossible de charger les données du tableau de bord. Réessaie en actualisant la page ; les compteurs ne sont pas disponibles.</p>}
@@ -77,4 +77,7 @@ export default function AccountWorkspace(){
    {tab==="community"&&<><div className="workspace-welcome"><span className="section-kicker">COMMUNAUTÉ ET COMPTE</span><h2>Mes liens, <em>mes échanges.</em></h2><p>Gère ton profil, tes abonnements, tes messages et tes demandes de rendez-vous.</p></div><MemberDashboard/></>}
   </section>
  </div></div>
-}
+} return <div className="workspace-shell workspace-dashboard-c workspace-tabs-only">
+ <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</nav>
+ <div className="workspace-layout">
+
