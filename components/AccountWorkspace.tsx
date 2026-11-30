@@ -16,7 +16,6 @@ export default function AccountWorkspace(){
  const [tab,setTab]=useState<Tab>("overview");
  const [summary,setSummary]=useState<Summary>({deposits:0,active:0,following:0,messages:0,appointments:0});
  const [ready,setReady]=useState(false);
- const [identity,setIdentity]=useState<{handle:string;city:string;bio:string}|null>(null);
  const [loadError,setLoadError]=useState(false);
  useEffect(()=>{
   let mounted=true;
@@ -24,7 +23,7 @@ export default function AccountWorkspace(){
    setReady(false);
    setLoadError(false);
    try{
-    const urls=["/api/consignments/","/api/follows/","/api/conversations/","/api/appointments/","/api/me/","/api/profile/"];
+    const urls=["/api/consignments/","/api/follows/","/api/conversations/","/api/appointments/"];
     const results=await Promise.all(urls.map(async u=>{
      const response=await fetch(u,{cache:"no-store"});
      if(!response.ok)throw Error("Service indisponible : "+u);
@@ -36,7 +35,6 @@ export default function AccountWorkspace(){
     const conversations=results[2]?.conversations;
     const appointments=results[3]?.appointments;
     if(!Array.isArray(requests)||!Array.isArray(follows)||!Array.isArray(conversations)||!Array.isArray(appointments))throw Error("Réponse incomplète");
-    setIdentity({handle:typeof results[4]?.user?.handle==="string"?results[4].user.handle:"Membre",city:typeof results[5]?.profile?.city==="string"?results[5].profile.city:"",bio:typeof results[5]?.profile?.bio==="string"?results[5].profile.bio:""});
     setSummary({deposits:requests.length,active:requests.filter((r:{status:string})=>!["declined","withdrawn"].includes(r.status)).length,following:follows.length,messages:conversations.length,appointments:appointments.length});
     setReady(true);
    }catch{if(mounted){setLoadError(true);setReady(false)}}
@@ -44,13 +42,10 @@ export default function AccountWorkspace(){
   void load();
   return()=>{mounted=false};
  },[tab]);
- return <div className="workspace-shell"><div className="member-profile-hero"><div className="member-avatar" aria-hidden="true">{identity?.handle?.slice(0,1).toLocaleUpperCase("fr")??"R"}</div><div className="member-profile-heading"><span className="section-kicker">MON PROFIL RENN’FRIPES</span><h2>{identity?.handle??"Mon vestiaire"}</h2><p>{identity?.city?identity.city+" · ":""}{identity?.bio||"Bienvenue dans ton dressing de seconde main."}</p><div className="member-profile-tags"><span>♡ {ready?summary.following:"—"} abonnement(s)</span><span>▣ {ready?summary.deposits:"—"} dépôt(s)</span></div></div><button type="button" className="member-edit-profile" onClick={()=>setTab("community")}>Modifier mon profil ↗</button></div><div className="member-profile-tabs" role="group" aria-label="Rubriques du vestiaire">{sections.map(s=><button type="button" key={s.id} aria-pressed={tab===s.id} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</div><div className="workspace-layout">
-  <nav aria-label="Navigation de mon espace" className="workspace-nav">
-   <div className="workspace-nav-intro"><span className="section-kicker">MON VESTIAIRE</span><p>Garde le fil de tes pièces et de tes échanges.</p></div>
-   {sections.map(s=><button type="button" key={s.id} className={`workspace-nav-item ${tab===s.id?"is-active":""}`} onClick={()=>setTab(s.id)} aria-current={tab===s.id?"page":undefined}><span aria-hidden="true">{s.symbol}</span><span>{s.name}<small>{s.subtitle}</small></span><span aria-hidden="true">›</span></button>)}
-   <Link className="workspace-explore" href="/catalogue/">Explorer les vêtements ↗</Link>
-  </nav>
-  <section className="workspace-main" aria-live="polite">
+ return <div className="workspace-shell workspace-dashboard-c workspace-tabs-only">
+ <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</nav>
+ <div className="workspace-layout">
+  <section className="workspace-main dashboard-c-main" aria-live="polite">
    {tab==="overview"&&<>
     <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Mon dressing</h2><p>Retrouve tes pièces, tes favoris et tes échanges en un seul endroit.</p></div>
     {loadError&&<p role="alert" className="workspace-footnote">Impossible de charger les données du tableau de bord. Réessaie en actualisant la page ; les compteurs ne sont pas disponibles.</p>}
