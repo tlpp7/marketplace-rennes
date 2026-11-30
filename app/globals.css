@@ -415,3 +415,31 @@ body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-seri
 .member-profile-tabs+.workspace-layout .workspace-stats>div{background:#fafafa;border:1px solid #ebebeb;border-radius:7px}
 .member-profile-tabs+.workspace-layout .workspace-welcome h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(27px,3vw,40px);font-weight:700;letter-spacing:-.06em}
 @media(max-width:720px){.member-profile-hero{gap:15px;flex-wrap:wrap;padding:16px 0 22px}.member-avatar{width:68px;height:68px;font-size:28px}.member-profile-heading{flex-basis:calc(100% - 85px)}.member-edit-profile{margin-left:83px;padding:10px 12px}.member-profile-tabs{gap:19px;margin-bottom:20px}.member-profile-tabs button{font-size:12px;padding:14px 0}.member-profile-tabs+.workspace-layout .workspace-nav{display:none}}
+
+
+/* Dashboard C — private account with persistent navigation and compact activity panels. */
+.workspace-dashboard-c .workspace-layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:30px;align-items:start}
+.workspace-dashboard-c .dashboard-c-sidebar{display:flex;flex-direction:column;gap:6px;position:sticky;top:24px;padding:20px 14px;border:1px solid #e8e8e8;background:#fafafa;border-radius:12px}
+.dashboard-c-brand{display:flex;flex-direction:column;gap:5px;padding:4px 10px 18px;border-bottom:1px solid #e5e5e5}
+.dashboard-c-brand strong{font-size:21px;letter-spacing:-.05em}
+.dashboard-c-brand small,.dashboard-c-user small{display:block;color:#777;font-size:12px}
+.dashboard-c-user{display:flex;align-items:center;gap:12px;padding:18px 10px}
+.dashboard-c-user .member-avatar{width:44px;height:44px;font-size:19px}
+.dashboard-c-user strong{font-size:13px;overflow-wrap:anywhere}
+.dashboard-c-nav-label{font-size:10px;font-weight:700;letter-spacing:.13em;color:#999;padding:12px 10px 6px}
+.workspace-dashboard-c .workspace-nav-item{border-radius:7px;min-height:54px}
+.workspace-dashboard-c .workspace-nav-item.is-active{background:#fff;box-shadow:0 1px 5px #0000000b}
+.dashboard-c-sidebar-footer{border-top:1px solid #e5e5e5;padding:14px 8px 0;margin-top:12px;display:grid;gap:12px}
+.dashboard-c-profile-link{border:0;background:transparent;text-align:left;font-size:12px;color:#555;padding:6px 0}
+.dashboard-c-profile-link:hover{text-decoration:underline}
+.dashboard-c-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #e8e8e8;padding-bottom:20px;margin-bottom:25px}
+.dashboard-c-topbar p{font-size:21px;font-weight:650;letter-spacing:-.045em;margin:7px 0 0}
+.workspace-dashboard-c .workspace-welcome h2{font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:700;font-size:clamp(28px,3vw,40px);letter-spacing:-.055em}
+.workspace-dashboard-c .workspace-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.workspace-dashboard-c .workspace-stats>div{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:19px 14px}
+.workspace-dashboard-c .workspace-stats strong{font-size:clamp(24px,3vw,34px)}
+.workspace-dashboard-c .workspace-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.workspace-dashboard-c .workspace-actions>a,.workspace-dashboard-c .workspace-actions>button{border:1px solid #e8e8e8;border-radius:10px;background:#fafafa}
+.dashboard-c-mobile-nav{display:none}
+@media(max-width:1050px){.workspace-dashboard-c .workspace-layout{grid-template-columns:215px minmax(0,1fr);gap:16px}.workspace-dashboard-c .workspace-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-dashboard-c .workspace-actions{grid-template-columns:1fr}}
+@media(max-width:720px){.workspace-dashboard-c .workspace-layout{display:block}.workspace-dashboard-c .dashboard-c-sidebar{display:none}.dashboard-c-mobile-nav{display:flex;overflow-x:auto;gap:8px;margin-bottom:20px}.dashboard-c-mobile-nav button{flex:1;min-width:70px;padding:12px 8px;background:#f7f7f7;border:1px solid #eee;border-radius:7px;font-size:12px;white-space:nowrap}.dashboard-c-mobile-nav button.is-active{background:#171717;color:#fff}.dashboard-c-topbar p{font-size:17px}.workspace-dashboard-c .workspace-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
