@@ -392,3 +392,26 @@ body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-seri
 @media(min-width:721px) and (max-width:1050px){
  .site-header .navlinks{margin-left:auto;margin-right:auto}
 }
+
+
+/* Profile refresh — restrained second-hand seller dressing */
+.account-page{padding-top:38px}
+.account-page>h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,4vw,48px);font-weight:700;letter-spacing:-.06em;margin:12px 0 30px}
+.member-profile-hero{display:flex;align-items:center;gap:24px;padding:26px 0 30px;border-bottom:1px solid #e8e8e8}
+.member-avatar{width:96px;height:96px;border-radius:50%;background:#e8e8e8;color:#333;display:grid;place-items:center;font-size:38px;font-weight:650;flex-shrink:0}
+.member-profile-heading{flex:1;min-width:0}
+.member-profile-heading h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(24px,3vw,36px);letter-spacing:-.055em;font-weight:700;margin:5px 0}
+.member-profile-heading p{color:#777;font-size:13px;margin:6px 0;line-height:1.6;overflow-wrap:anywhere}
+.member-profile-tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#666}
+.member-edit-profile{background:#fff;border:1px solid #d8d8d8;border-radius:6px;padding:12px 17px;font-size:12px;font-weight:650;white-space:nowrap}
+.member-edit-profile:hover{background:#f4f4f4}
+.member-profile-tabs{display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid #e8e8e8;margin:0 0 30px;scrollbar-width:thin}
+.member-profile-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:17px 2px;color:#777;font-size:13px;font-weight:600;white-space:nowrap}
+.member-profile-tabs button.is-active{color:#171717;border-bottom-color:#171717}
+.member-profile-tabs button:hover{color:#171717}
+.member-profile-tabs+.workspace-layout{gap:26px}
+.member-profile-tabs+.workspace-layout .workspace-nav{background:#f7f7f7;border:1px solid #ebebeb;border-radius:9px}
+.member-profile-tabs+.workspace-layout .workspace-nav-item.is-active{background:#fff}
+.member-profile-tabs+.workspace-layout .workspace-stats>div{background:#fafafa;border:1px solid #ebebeb;border-radius:7px}
+.member-profile-tabs+.workspace-layout .workspace-welcome h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(27px,3vw,40px);font-weight:700;letter-spacing:-.06em}
+@media(max-width:720px){.member-profile-hero{gap:15px;flex-wrap:wrap;padding:16px 0 22px}.member-avatar{width:68px;height:68px;font-size:28px}.member-profile-heading{flex-basis:calc(100% - 85px)}.member-edit-profile{margin-left:83px;padding:10px 12px}.member-profile-tabs{gap:19px;margin-bottom:20px}.member-profile-tabs button{font-size:12px;padding:14px 0}.member-profile-tabs+.workspace-layout .workspace-nav{display:none}}
