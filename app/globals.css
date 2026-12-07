@@ -602,3 +602,14 @@ body{background:var(--bg);color:var(--ink)}
 .rf-dressing-head button .rf-motion-symbol{width:24px;height:24px;vertical-align:middle}
 @media(prefers-reduced-motion:no-preference){.rf-offer-form,.rf-order .is-reached,.member-chat-bubble{animation:rf-motion-arrive .35s both}.rf-price-membrane{transition:padding .3s,border-radius .3s}.rf-price-membrane:focus-within{padding-block:22px;border-radius:22px}}
 @media(max-width:700px){.rf-dressing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-order{padding:12px}}
+/* Visible static fallback and touch-first motion previews. */
+.rf-motion-symbol{visibility:visible!important}
+.rf-search-motion{width:46px;height:46px}
+.rf-search-motion .rf-motion-symbol{width:44px;height:44px}
+.rf-motion-preview{margin-top:12px}
+.rf-motion-preview>button{display:inline-flex;align-items:center;gap:5px}
+.rf-motion-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.rf-motion-preview-grid article{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:#fff;border:1px solid #dedbd4;border-radius:12px;padding:10px}
+.rf-motion-preview-grid .rf-motion-symbol{width:90px;height:90px;margin:0;color:#252525}
+.rf-motion-preview-grid small{color:#77736d}
+.rf-order-steps .rf-motion-symbol{margin:0}

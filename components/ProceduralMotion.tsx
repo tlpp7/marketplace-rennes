@@ -34,7 +34,7 @@ export default function ProceduralMotion({kind="sphere",active=true,duration,pre
     else if(kind==="implosion"){const u=(t*.8)%1,r=Math.sqrt((i+.5)/count),d=r*(1-.75*u);x=d*Math.cos(p.a+t);y=d*Math.sin(p.a+t);z=.2*Math.sin(p.a);energy=Math.exp(-((r-(1-u))**2)*30);}
     else {const r=Math.sqrt((i+.5)/count);x=r*Math.cos(p.a);y=r*Math.sin(p.a);z=0;energy=((1+Math.cos(r*13-t*5))/2)**5;}
     const depth=Math.max(0,Math.min(1,(z+1.2)/2.4)),pers=1/(1-z*.18);
-    return {x:60+x*37.2*pers,y:60+y*37.2*pers,z,r:120*.0095*Math.sqrt(42/count)*(.8+.65*depth)*(1+1.782*energy),alpha:.12+.25*depth+.486*energy};
+    return {x:60+x*47*pers,y:60+y*47*pers,z,r:120*.015*Math.sqrt(42/count)*(.8+.65*depth)*(1+1.782*energy),alpha:.23+.30*depth+.45*energy};
    }).sort((a,b)=>a.z-b.z);
    ctx.fillStyle=getComputedStyle(canvas).color;
    for(const p of projected){ctx.globalAlpha=p.alpha;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fill();}
@@ -44,8 +44,8 @@ export default function ProceduralMotion({kind="sphere",active=true,duration,pre
   function tick(now:number){frame=0;if(!active||!visible||media.matches||document.hidden)return;draw((now-start)/1000);if(duration===undefined||now-start<duration)frame=requestAnimationFrame(tick);}
   function sync(){stop();draw(0);if(active&&visible&&!media.matches&&!document.hidden){start=performance.now();frame=requestAnimationFrame(tick);}}
   const observer=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}):null;
-  observer?.observe(canvas);media.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync();
-  return ()=>{stop();observer?.disconnect();media.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
+  observer?.observe(canvas);media.addEventListener?.("change",sync);document.addEventListener("visibilitychange",sync);sync();
+  return ()=>{stop();observer?.disconnect();media.removeEventListener?.("change",sync);document.removeEventListener("visibilitychange",sync);};
  },[kind,active,duration,pressure]);
- return <canvas ref={ref} width={120} height={120} className="rf-motion-symbol" aria-hidden="true"/>;
+ return <canvas ref={ref} width={120} height={120} className="rf-motion-symbol" data-motion={kind} aria-hidden="true"/>;
 }

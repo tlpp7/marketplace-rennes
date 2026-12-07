@@ -1,4 +1,5 @@
 "use client";
+import MotionPreview from "./MotionPreview";
 import ProceduralMotion from "@/components/ProceduralMotion";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
@@ -12,7 +13,7 @@ export default function CatalogueClient({products,liveCount=0}:{products:Product
  const [maxPrice,setMaxPrice]=useState<number|null>(null);
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [compared,setCompared]=useState<string[]>([]);
- const [focused,setFocused]=useState(false);
+
  const [query,setQuery]=useState("");
  const [category,setCategory]=useState("all");
  const [sort,setSort]=useState("default");
@@ -35,12 +36,13 @@ export default function CatalogueClient({products,liveCount=0}:{products:Product
  },[products,query,category,sort,favoritesOnly,favorites,maxPrice]);
  const toggleFavorite=(id:string)=>setFavorites(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
  return <>
-  <div className="rf-explore-search">   <div className="rf-search-field"><input onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)} type="search" aria-label="Rechercher un vêtement" placeholder="Une marque, un vêtement…" value={query} onChange={e=>setQuery(e.target.value)}/><span className="rf-search-motion">{focused?<ProceduralMotion kind="sphere"/>:<span aria-hidden="true">⌕</span>}</span></div>
+  <div className="rf-explore-search">   <div className="rf-search-field"><input type="search" aria-label="Rechercher un vêtement" placeholder="Une marque, un vêtement…" value={query} onChange={e=>setQuery(e.target.value)}/><span className="rf-search-motion"><ProceduralMotion kind="sphere"/></span></div>
 </div>
+  <MotionPreview/>
   <div className="rf-market-meta"><span>Seconde main · Rennes</span><button type="button" className="rf-filter-button" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(v=>!v)}>Filtres ≡</button></div>
   <div className="rf-filter-panel" hidden={!filtersOpen}>
   <div className="catalog-chips" role="group" aria-label="Catégories de vêtements"><button type="button" className={category==="all"?"catalog-chip is-active":"catalog-chip"} aria-pressed={category==="all"} onClick={()=>setCategory("all")}>Tout voir</button>{categories.map(c=><button type="button" key={c} className={category===c?"catalog-chip is-active":"catalog-chip"} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-  <div className="rf-price-membrane"><ProceduralMotion kind="membrane" pressure={(maxPrice??ceiling)/ceiling} active={filtersOpen}/><label>Prix maximum · {maxPrice??ceiling} €<input type="range" min={0} max={ceiling} value={maxPrice??ceiling} onChange={e=>setMaxPrice(Number(e.target.value))}/></label><button type="button" onClick={()=>setMaxPrice(null)}>Tout prix</button></div>
+  <div className="rf-price-membrane" style={{paddingBlock:12+18*(maxPrice??ceiling)/ceiling}}><ProceduralMotion kind="membrane" pressure={(maxPrice??ceiling)/ceiling} active={filtersOpen}/><label>Prix maximum · {maxPrice??ceiling} €<input type="range" min={0} max={ceiling} value={maxPrice??ceiling} onChange={e=>setMaxPrice(Number(e.target.value))}/></label><button type="button" onClick={()=>setMaxPrice(null)}>Tout prix</button></div>
   <div className="catalog-controls rf-motion-controls">
    <select aria-label="Filtrer par catégorie" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">Toutes les catégories</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select>
    <select aria-label="Trier le catalogue" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">Trier : sélection</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option></select>
