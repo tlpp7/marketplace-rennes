@@ -3,7 +3,7 @@ export type ConsignmentStatus="submitted"|"reviewing"|"accepted"|"declined"|"wit
 export type ConsignmentCondition="new"|"very_good"|"good"|"fair";
 export type CreatedConsignment={id:string;status:string};
 export type ConsignmentDraft={
- ownerId:string;title:string;category:string;brand:string;condition:string;notes:string;estimatedPriceCents:number
+ ownerId:string;title:string;category:string;brand:string;condition:string;notes:string;estimatedPriceCents:number;photos?:string[];size?:string
 };
 export interface ConsignmentRepository{
  listForOwner(ownerId:string):Promise<unknown[]>;

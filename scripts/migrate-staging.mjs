@@ -22,7 +22,8 @@ const files=[
  "005_auth_guard.sql",
  "006_v02_operations.sql",
  "007_v02_hardening.sql",
- "008_v051_unsettled_sale_guard.sql"
+ "008_v051_unsettled_sale_guard.sql",
+ "009_consignment_photos.sql"
 ];
 await client.connect();
 try {

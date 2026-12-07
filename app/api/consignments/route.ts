@@ -13,7 +13,7 @@ export async function POST(request:Request){
  try{
   if(!await trustedRequest(request))return fail("Origine non autorisée",403);
   const user=await currentUser();if(!user)return fail("Connexion requise",401);
-  const result=await service.create(user.id,await body(request));
+  const result=await service.create(user.id,await body(request,2300000));
   return result.ok?Response.json({request:result.value},{status:201}):fail(result.error,result.status);
  }catch{return fail("Demande non enregistrée",503)}
 }

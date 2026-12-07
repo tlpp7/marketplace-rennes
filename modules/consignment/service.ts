@@ -9,7 +9,10 @@ export function parseConsignmentDraft(ownerId:string,input:Record<string,unknown
  if(title.length<4||!category||!conditions.has(condition)||
   !Number.isSafeInteger(estimatedPriceCents)||estimatedPriceCents<0||estimatedPriceCents>10000000)
   return rejected(400,"Informations invalides");
- return accepted({ownerId,title,category,brand,condition,notes,estimatedPriceCents});
+ const photos=input.photos;
+ if(photos!==undefined&&(!Array.isArray(photos)||photos.length>5||photos.some(p=>typeof p!=="string"||p.length>450000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]+$/.test(p))))return rejected(400,"Photos invalides");
+ const size=textField(input.size,40);
+ return accepted({ownerId,title,category,brand,condition,notes,estimatedPriceCents,...(photos!==undefined?{photos,size}:{})});
 }
 export function createConsignmentService(repo:ConsignmentRepository){
  return {

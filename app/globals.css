@@ -613,3 +613,23 @@ body{background:var(--bg);color:var(--ink)}
 .rf-motion-preview-grid .rf-motion-symbol{width:90px;height:90px;margin:0;color:#252525}
 .rf-motion-preview-grid small{color:#77736d}
 .rf-order-steps .rf-motion-symbol{margin:0}
+
+/* Marketplace: one navigation, predictable mobile flows */
+.rf-primary-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+.rf-primary-nav a{text-align:center;padding:12px 4px;font-size:clamp(11px,2.6vw,14px)}
+.rf-primary-nav a:nth-child(3){background:#252722;color:#fff}
+.rf-primary-nav a:nth-child(3)[aria-current=page]{outline:2px solid #a2a69b;outline-offset:2px}
+.rf-motion-disclosure{margin:24px 0;color:#666;font-size:13px}
+.rf-motion-disclosure summary{cursor:pointer}
+.rf-chat-back{display:none}
+.rf-photo-picker{grid-column:1/-1;border:1px solid #deddd5;border-radius:14px;padding:16px}
+.rf-photo-picker h3{margin:0;font-size:20px}.rf-photo-picker h3 small{font-size:13px;color:#777}
+.rf-photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rf-photo-actions button{border:1px solid #d8d7ce;background:#fff;border-radius:10px;padding:14px 8px;min-height:48px;cursor:pointer}
+.rf-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rf-photo-grid>div{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#eae7df}
+.rf-photo-grid img,.rf-dressing-visual img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.rf-photo-grid button{position:absolute;right:4px;top:4px;border:0;border-radius:50%;width:30px;height:30px;background:white;color:#252722}
+.rf-photo-grid span{position:absolute;bottom:4px;left:4px;background:white;padding:3px 5px;border-radius:4px;font-size:10px}
+.rf-signin{padding:30px 0}
+@media(max-width:720px){.member-chat-layout{display:block;height:auto;min-height:300px}.member-chat-layout:not(.has-active) .member-chat-thread{display:none}.member-chat-layout.has-active .member-chat-sidebar{display:none}.member-chat-layout.has-active .member-chat-thread{display:flex;min-height:420px}.rf-chat-back{display:block;font-size:28px;background:none;border:0;padding:0 10px;cursor:pointer}.member-chat-sidebar-title,.member-chat-new,.member-chat-list>button{padding:12px}.member-chat-new input{font-size:16px}.member-chat-compose input{font-size:16px}.member-chat-list small{display:block}.site-header .nav-account{padding:8px}.rf-photo-actions button{font-size:13px}}

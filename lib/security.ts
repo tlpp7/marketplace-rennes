@@ -20,8 +20,7 @@ export async function trustedRequest(request:Request){
 }
 export function fail(message:string,status=400){return Response.json({error:message},{status})}
 // Reject oversized streamed bodies even when Content-Length is missing or forged.
-export async function body(request:Request):Promise<Record<string,unknown>>{
- const maxBytes=16000;
+export async function body(request:Request,maxBytes=16000):Promise<Record<string,unknown>>{
  const sizeHeader=request.headers.get("content-length");
  if(sizeHeader!==null){
   const announced=Number(sizeHeader);
