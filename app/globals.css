@@ -173,3 +173,31 @@
 .workspace-nav-item{cursor:pointer}
 @media(max-width:950px){.workspace-nav-item{width:calc(25% - 9px)}}
 @media(max-width:620px){.workspace-nav-item{width:100%}}
+
+/* Inverse Motion: decorative, event-driven, no interaction interception. */
+.rf-motion-symbol {
+  display:inline-block; width:24px; height:24px; vertical-align:middle;
+  margin-inline-end:6px; flex:none; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rf-motion-controls input:focus-visible {
+    box-shadow:0 0 0 3px rgba(127,127,127,.12);
+    transition:box-shadow 220ms ease-out;
+  }
+  .rf-motion-grid .product-card { animation:rf-motion-arrive 260ms ease-out both; }
+  .product-card .product-visual img { transition:transform 360ms cubic-bezier(.2,.75,.25,1); }
+  @media (hover:hover) and (pointer:fine) {
+    .product-card:hover .product-visual img { transform:scale(1.025); }
+  }
+  @keyframes rf-motion-arrive {
+    from { opacity:.75; transform:translateY(4px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+}
+.rf-search-field { position:relative; min-width:0; }
+.rf-search-field input { width:100%; padding-inline-end:38px; }
+.rf-search-motion { position:absolute; inset-inline-end:8px; top:50%; transform:translateY(-50%); pointer-events:none; }
+.rf-search-motion .rf-motion-symbol { margin:0; }
+@media (prefers-reduced-motion:reduce) {
+  .rf-motion-symbol { visibility:hidden; }
+}
