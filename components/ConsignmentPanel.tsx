@@ -1,4 +1,5 @@
 "use client";
+import ProceduralMotion from "@/components/ProceduralMotion";
 import {useCallback,useEffect,useState} from "react";
 type RequestItem={
  id:string;title:string;status:string;estimated_price_cents:number;created_at:string;
@@ -82,7 +83,7 @@ export default function ConsignmentPanel(){
    <label>État<select value={condition} onChange={e=>setCondition(e.target.value)}><option value="new">Neuf</option><option value="very_good">Très bon</option><option value="good">Bon</option><option value="fair">Correct</option></select></label>
    <label>Prix estimé (€)<input type="number" min="0" max="100000" step="0.01" value={price} onChange={e=>setPrice(e.target.value)} required/></label>
    <label>Détails<textarea maxLength={1000} value={notes} onChange={e=>setNotes(e.target.value)}/></label>
-   <button className="button button-dark" type="submit" disabled={busy}>Proposer mon vêtement ↗</button>
+   <button className="button button-dark" type="submit" disabled={busy}>{busy&&<ProceduralMotion kind="crystal"/>}Proposer mon vêtement ↗</button>
   </form>
   <p role="status" aria-live="polite">{message}</p>
   <h3>Suivi de mes demandes</h3>
