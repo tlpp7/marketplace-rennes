@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import DressingGrid,{type DressingItem} from "./DressingGrid";
 import Link from "next/link";
 import MemberDashboard from "@/components/MemberDashboard";
 import OrdersPanel from "@/components/OrdersPanel";
@@ -14,6 +15,7 @@ const sections=[
 ];
 export default function AccountWorkspace(){
  const [tab,setTab]=useState<Tab>("overview");
+ const [items,setItems]=useState<DressingItem[]>([]);
  const [summary,setSummary]=useState<Summary>({deposits:0,active:0,following:0,messages:0,appointments:0});
  useEffect(()=>{const sync=()=>{const hash=window.location.hash.slice(1);if(["overview","deposits","community","orders"].includes(hash))setTab(hash as Tab)};sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
  const [ready,setReady]=useState(false);
@@ -36,6 +38,7 @@ export default function AccountWorkspace(){
     const conversations=results[2]?.conversations;
     const appointments=results[3]?.appointments;
     if(!Array.isArray(requests)||!Array.isArray(follows)||!Array.isArray(conversations)||!Array.isArray(appointments))throw Error("Réponse incomplète");
+    setItems(requests);
     setSummary({deposits:requests.length,active:requests.filter((r:{status:string})=>!["declined","withdrawn"].includes(r.status)).length,following:follows.length,messages:conversations.length,appointments:appointments.length});
     setReady(true);
    }catch{if(mounted){setLoadError(true);setReady(false)}}
@@ -44,11 +47,11 @@ export default function AccountWorkspace(){
   return()=>{mounted=false};
  },[tab]);
  return <div className="workspace-shell workspace-dashboard-c workspace-tabs-only">
- <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Mes achats":"Profil & messages"}</button>)}</nav>
+ <nav className="member-profile-tabs workspace-primary-tabs" aria-label="Navigation de mon espace">{sections.map(s=><button type="button" key={s.id} aria-current={tab===s.id?"page":undefined} className={tab===s.id?"is-active":""} onClick={()=>setTab(s.id)}>{s.id==="overview"?"Mon dressing":s.id==="deposits"?"Mes dépôts":s.id==="orders"?"Commandes":"Messages & profil"}</button>)}</nav>
  <div className="workspace-layout">
   <section className="workspace-main dashboard-c-main" aria-live="polite">
    {tab==="overview"&&<>
-    <div className="workspace-welcome"><span className="section-kicker">TABLEAU DE BORD</span><h2>Mon dressing</h2><p>Retrouve tes pièces, tes favoris et tes échanges en un seul endroit.</p></div>
+    <DressingGrid items={items} onAdd={()=>setTab("deposits")}/>
     {loadError&&<p role="alert" className="workspace-footnote">Impossible de charger les données du tableau de bord. Réessaie en actualisant la page ; les compteurs ne sont pas disponibles.</p>}
     <div className="workspace-stats">
      <div><strong>{ready?summary.active:"—"}</strong><span>Dépôts en suivi</span></div>

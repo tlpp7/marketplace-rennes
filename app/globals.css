@@ -574,3 +574,31 @@ body{background:var(--bg);color:var(--ink)}
 .rf-explore-search input:focus-visible{outline:2px solid #aaa69b;outline-offset:2px}
 @media(max-width:700px){.site-header .nav-account span{display:none}.site-header .nav-account{min-width:36px}.site-header .nav-actions{gap:5px}.rf-primary-nav a{flex:1;text-align:center}.rf-marketplace .catalog-toolbar{gap:6px}.rf-marketplace .catalog-toolbar-actions{gap:4px}}
 .hero h2{font-family:var(--rf-display);font-size:clamp(34px,5vw,66px);line-height:1.06;font-weight:400;letter-spacing:-.055em;margin:24px 0}.hero h2 em{font-weight:400;color:inherit}
+
+/* Hybrid motion — functional, restrained marketplace interactions. */
+.rf-dressing-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.rf-dressing-head h2,.orders-panel h2{font-family:var(--rf-display);font-weight:400;font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:0}
+.rf-dressing-head>span,.rf-offer-card small{color:#77736d;font-size:14px}
+.rf-dressing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:20px 12px;margin:20px 0}
+.rf-dressing-grid article{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rf-dressing-grid small{font-size:12px;color:#77736d}
+.rf-dressing-visual{aspect-ratio:4/5;border-radius:12px;background:#eae7df;color:#8f8a80;display:grid;place-items:center;font-size:44px}
+.rf-dressing-grid a{text-align:center}
+.rf-status{display:inline-block;background:#e8ebe1;color:#565f4d;border-radius:20px;padding:8px 12px;font-size:12px}
+.rf-order{background:#fff;border:1px solid #dedbd4;border-radius:16px;padding:18px;margin:12px 0}
+.rf-order progress{width:100%;height:7px;accent-color:#747d65}
+.rf-order-steps{list-style:none;padding:0;margin:12px 0}
+.rf-order-steps li{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eae8e2;padding:12px 0;color:#78776f}
+.rf-order-steps li.is-reached{color:#262823}
+.rf-order-steps li>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d6d8cf;border-radius:50%;flex:none}
+.rf-order-steps .rf-motion-symbol{width:32px;height:32px}
+.rf-offer-card,.rf-price-membrane{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dedbd4;border-radius:14px;padding:14px;margin:12px 0}
+.rf-offer-card>div{display:grid;gap:6px}
+.rf-offer-form{display:grid;gap:10px;padding:14px;background:#ebe9e3;border-radius:12px}
+.rf-offer-form .rf-motion-symbol,.rf-price-membrane .rf-motion-symbol{width:46px;height:46px}
+.rf-offer-form label,.rf-price-membrane label{display:grid;gap:6px;flex:1;min-width:100px}
+.rf-price-membrane input{width:100%;accent-color:#606657}
+.rf-price-membrane button{border:0;background:transparent;text-decoration:underline}
+.rf-dressing-head button .rf-motion-symbol{width:24px;height:24px;vertical-align:middle}
+@media(prefers-reduced-motion:no-preference){.rf-offer-form,.rf-order .is-reached,.member-chat-bubble{animation:rf-motion-arrive .35s both}.rf-price-membrane{transition:padding .3s,border-radius .3s}.rf-price-membrane:focus-within{padding-block:22px;border-radius:22px}}
+@media(max-width:700px){.rf-dressing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-order{padding:12px}}

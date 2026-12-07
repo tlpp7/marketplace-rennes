@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef} from "react";
-export type MotionKind="sphere"|"flow"|"crystal"|"braid"|"resonance";
-export default function ProceduralMotion({kind="sphere",active=true,duration}:{kind?:MotionKind;active?:boolean;duration?:number}){
+export type MotionKind="sphere"|"flow"|"crystal"|"braid"|"resonance"|"bipolar"|"torus"|"membrane"|"transmission"|"topology"|"implosion";
+export default function ProceduralMotion({kind="sphere",active=true,duration,pressure=.5}:{pressure?:number;kind?:MotionKind;active?:boolean;duration?:number}){
  const ref=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{
   const element=ref.current;if(!element)return;
@@ -26,6 +26,12 @@ export default function ProceduralMotion({kind="sphere",active=true,duration}:{k
     }else if(kind==="flow"){const u=(i/count+t*.65)%1;x=(u-.5)*2;y=.35*Math.sin(u*7+p.a*.2-t);z=0;energy=Math.sin(u*Math.PI)**2;}
     else if(kind==="crystal"){const q=(1+Math.cos(t*2))/2,r=Math.sqrt((i+.5)/count);x=r*Math.cos(p.a-t)*(1-q)+(i%8-3.5)*.23*q;y=r*Math.sin(p.a-t)*(1-q)+(Math.floor(i/8)-3.5)*.23*q;z=0;energy=q;}
     else if(kind==="braid"){const a=i*2*Math.PI/count,b=3*a+(i%2?1:-1)*t*3,r=.72+.21*Math.cos(b);x=r*Math.cos(a);y=r*Math.sin(a)*.6+.24*Math.sin(b);z=.3*Math.sin(b);energy=Math.sin(b)**2;}
+    else if(kind==="bipolar"){const sign=i%2?1:-1,u=(Math.floor(i/2)/32+t*.55)%1,theta=p.a+sign*t*3;const r=.22+.55*(1-u);x=sign*(1-u)*.85+r*Math.cos(theta);y=r*Math.sin(theta)*.65;z=.3*Math.sin(theta);energy=Math.pow((1+Math.cos(theta*2-sign*t*5))/2,3);}
+    else if(kind==="torus"){const a=p.a+(i%2?1:-1)*t*2,b=i*.83+(i%2?-1:1)*t*4;const r=.73+.26*Math.cos(b);x=r*Math.cos(a);y=r*Math.sin(a)*.65+.23*Math.sin(b);z=.35*Math.sin(b);energy=(1+Math.cos(b))/2;}
+    else if(kind==="membrane"){const u=(i%8-3.5)/3.5,v=(Math.floor(i/8)-3.5)/3.5;const d=Math.hypot(u,v);x=u*(.65+.35*pressure);y=v*(.65+.35*pressure)+.18*Math.cos(d*8-t*5)*Math.exp(-d);z=.2*Math.sin(d*7-t*4);energy=Math.exp(-((d-pressure)**2)*8);}
+    else if(kind==="transmission"){const sign=i%2?1:-1,u=(Math.floor(i/2)/32+t*.65)%1;x=sign*(u-.5)*2;y=.32*Math.sin(u*12-t*3)*sign;z=.25*Math.cos(u*12-t*3);energy=Math.sin(u*Math.PI)**2;}
+    else if(kind==="topology"){const q=(1-Math.cos(t*3))/2,a=p.a+t*.7,r=Math.sqrt((i+.5)/count);x=r*Math.cos(a)*(1-q)+(i%8-3.5)*.25*q;y=r*Math.sin(a)*(1-q)+(Math.floor(i/8)-3.5)*.25*q;z=.3*Math.sin(a)*(1-q);energy=q;}
+    else if(kind==="implosion"){const u=(t*.8)%1,r=Math.sqrt((i+.5)/count),d=r*(1-.75*u);x=d*Math.cos(p.a+t);y=d*Math.sin(p.a+t);z=.2*Math.sin(p.a);energy=Math.exp(-((r-(1-u))**2)*30);}
     else {const r=Math.sqrt((i+.5)/count);x=r*Math.cos(p.a);y=r*Math.sin(p.a);z=0;energy=((1+Math.cos(r*13-t*5))/2)**5;}
     const depth=Math.max(0,Math.min(1,(z+1.2)/2.4)),pers=1/(1-z*.18);
     return {x:60+x*37.2*pers,y:60+y*37.2*pers,z,r:120*.0095*Math.sqrt(42/count)*(.8+.65*depth)*(1+1.782*energy),alpha:.12+.25*depth+.486*energy};
@@ -40,6 +46,6 @@ export default function ProceduralMotion({kind="sphere",active=true,duration}:{k
   const observer=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}):null;
   observer?.observe(canvas);media.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync();
   return ()=>{stop();observer?.disconnect();media.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
- },[kind,active,duration]);
+ },[kind,active,duration,pressure]);
  return <canvas ref={ref} width={120} height={120} className="rf-motion-symbol" aria-hidden="true"/>;
 }
