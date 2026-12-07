@@ -15,6 +15,7 @@ const sections=[
 export default function AccountWorkspace(){
  const [tab,setTab]=useState<Tab>("overview");
  const [summary,setSummary]=useState<Summary>({deposits:0,active:0,following:0,messages:0,appointments:0});
+ useEffect(()=>{const sync=()=>{const hash=window.location.hash.slice(1);if(["overview","deposits","community","orders"].includes(hash))setTab(hash as Tab)};sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
  const [ready,setReady]=useState(false);
  const [loadError,setLoadError]=useState(false);
  useEffect(()=>{

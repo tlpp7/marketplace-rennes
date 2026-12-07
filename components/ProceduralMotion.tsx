@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef} from "react";
 export type MotionKind="sphere"|"flow"|"crystal"|"braid"|"resonance";
-export default function ProceduralMotion({kind="sphere",active=true}:{kind?:MotionKind;active?:boolean}){
+export default function ProceduralMotion({kind="sphere",active=true,duration}:{kind?:MotionKind;active?:boolean;duration?:number}){
  const ref=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{
   const element=ref.current;if(!element)return;
@@ -35,11 +35,11 @@ export default function ProceduralMotion({kind="sphere",active=true}:{kind?:Moti
    ctx.globalAlpha=1;
   }
   function stop(){cancelAnimationFrame(frame);frame=0;}
-  function tick(now:number){frame=0;if(!active||!visible||media.matches||document.hidden)return;draw((now-start)/1000);frame=requestAnimationFrame(tick);}
+  function tick(now:number){frame=0;if(!active||!visible||media.matches||document.hidden)return;draw((now-start)/1000);if(duration===undefined||now-start<duration)frame=requestAnimationFrame(tick);}
   function sync(){stop();draw(0);if(active&&visible&&!media.matches&&!document.hidden){start=performance.now();frame=requestAnimationFrame(tick);}}
   const observer=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}):null;
   observer?.observe(canvas);media.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync();
   return ()=>{stop();observer?.disconnect();media.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
- },[kind,active]);
+ },[kind,active,duration]);
  return <canvas ref={ref} width={120} height={120} className="rf-motion-symbol" aria-hidden="true"/>;
 }

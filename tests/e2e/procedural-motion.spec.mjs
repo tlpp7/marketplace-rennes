@@ -16,6 +16,7 @@ test("reduced motion retains catalogue interaction",async({page})=>{
  await page.goto("/catalogue/");
  await page.getByRole("searchbox").focus();
  await expect(page.locator(".rf-search-motion canvas")).toHaveCSS("visibility","hidden");
+ await page.getByRole("button",{name:/Filtres/}).click();
  await page.getByRole("combobox",{name:"Trier le catalogue"}).selectOption("price-asc");
  await expect(page.locator(".product-card").first()).toBeVisible();
 });
